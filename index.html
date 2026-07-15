@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ledger — Employee Management System</title>
+ 
+  <!-- Fonts: Fraunces (display/serif), Inter (body/UI), IBM Plex Mono (data/ledger numbers) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+ 
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ 
+  <!-- ============ HEADER ============ -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-mark">EMS</span>
+        <span class="brand-name">Ledger<span class="brand-name-light">.</span></span>
+      </div>
+      <nav class="main-nav" aria-label="Primary">
+        <a href="#register" class="nav-link">New Entry</a>
+        <a href="#directory" class="nav-link">Directory</a>
+        <a href="#lookup" class="nav-link">Lookup</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+ 
+  <main>
+ 
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="hero-inner">
+        <p class="hero-eyebrow">Personnel Records &mdash; Est. Today</p>
+        <h1 class="hero-title">Every hire, on the record.</h1>
+        <p class="hero-sub">Register new employees, search the roster, and keep the department ledger current — no spreadsheets required.</p>
+        <div class="hero-stats" id="heroStats" aria-live="polite">
+          <div class="stat">
+            <span class="stat-value" id="statTotal">0</span>
+            <span class="stat-label">Employees on file</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" id="statDepts">0</span>
+            <span class="stat-label">Departments</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" id="statPayroll">$0</span>
+            <span class="stat-label">Monthly payroll</span>
+          </div>
+        </div>
+      </div>
+    </section>
+ 
+    <!-- ============ REGISTRATION FORM ============ -->
+    <section class="card-section" id="register" aria-labelledby="registerHeading">
+      <article class="entry-card">
+        <header class="entry-card-head">
+          <span class="tab-number">01</span>
+          <div>
+            <h2 id="registerHeading">New Entry</h2>
+            <p>Add a person to the ledger. Fields marked * are required.</p>
+          </div>
+        </header>
+ 
+        <form id="employeeForm" class="entry-form" novalidate>
+          <div class="field">
+            <label for="empName">Full name *</label>
+            <input type="text" id="empName" name="empName" placeholder="e.g. Asha Kapoor" required minlength="2">
+            <span class="field-error" id="err-empName"></span>
+          </div>
+ 
+          <div class="field">
+            <label for="empEmail">Email address *</label>
+            <input type="email" id="empEmail" name="empEmail" placeholder="asha@company.com" required>
+            <span class="field-error" id="err-empEmail"></span>
+          </div>
+ 
+          <div class="field">
+            <label for="empDept">Department *</label>
+            <select id="empDept" name="empDept" required>
+              <option value="" disabled selected>Choose a department</option>
+              <option value="Engineering">Engineering</option>
+              <option value="Design">Design</option>
+              <option value="Sales">Sales</option>
+              <option value="Marketing">Marketing</option>
+              <option value="Human Resources">Human Resources</option>
+              <option value="Finance">Finance</option>
+              <option value="Operations">Operations</option>
+            </select>
+            <span class="field-error" id="err-empDept"></span>
+          </div>
+ 
+          <div class="field">
+            <label for="empPosition">Position *</label>
+            <input type="text" id="empPosition" name="empPosition" placeholder="e.g. Product Designer" required minlength="2">
+            <span class="field-error" id="err-empPosition"></span>
+          </div>
+ 
+          <div class="field">
+            <label for="empSalary">Monthly salary (USD) *</label>
+            <input type="number" id="empSalary" name="empSalary" placeholder="e.g. 4200" required min="1" step="1">
+            <span class="field-error" id="err-empSalary"></span>
+          </div>
+ 
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Add to ledger</button>
+            <button type="reset" class="btn btn-ghost" id="resetBtn">Clear form</button>
+          </div>
+ 
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </article>
+    </section>
+ 
+    <!-- ============ SEARCH & FILTER ============ -->
+    <section class="card-section" id="lookup" aria-labelledby="lookupHeading">
+      <article class="entry-card lookup-card">
+        <header class="entry-card-head">
+          <span class="tab-number">02</span>
+          <div>
+            <h2 id="lookupHeading">Quick Lookup</h2>
+            <p>Search by name or filter by department. The directory updates instantly.</p>
+          </div>
+        </header>
+ 
+        <div class="lookup-controls">
+          <div class="field field-search">
+            <label for="searchInput">Search by name</label>
+            <input type="text" id="searchInput" placeholder="Start typing a name…">
+          </div>
+          <div class="field">
+            <label for="filterDept">Filter by department</label>
+            <select id="filterDept">
+              <option value="all">All departments</option>
+              <option value="Engineering">Engineering</option>
+              <option value="Design">Design</option>
+              <option value="Sales">Sales</option>
+              <option value="Marketing">Marketing</option>
+              <option value="Human Resources">Human Resources</option>
+              <option value="Finance">Finance</option>
+              <option value="Operations">Operations</option>
+            </select>
+          </div>
+          <button class="btn btn-ghost" id="clearFiltersBtn">Reset filters</button>
+        </div>
+      </article>
+    </section>
+ 
+    <!-- ============ EMPLOYEE DIRECTORY / TABLE ============ -->
+    <section class="card-section" id="directory" aria-labelledby="directoryHeading">
+      <article class="entry-card directory-card">
+        <header class="entry-card-head">
+          <span class="tab-number">03</span>
+          <div>
+            <h2 id="directoryHeading">Directory</h2>
+            <p><span id="resultCount">0</span> record(s) shown</p>
+          </div>
+        </header>
+ 
+        <div class="table-scroll">
+          <table class="ledger-table" id="employeeTable">
+            <thead>
+              <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Name</th>
+                <th scope="col">Email</th>
+                <th scope="col">Department</th>
+                <th scope="col">Position</th>
+                <th scope="col">Salary</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="employeeTableBody">
+              <!-- Rows injected by script.js -->
+            </tbody>
+          </table>
+        </div>
+ 
+        <p class="empty-state" id="emptyState" hidden>
+          No records match your search. <button class="link-btn" id="emptyResetBtn">Reset filters</button>
+        </p>
+      </article>
+    </section>
+ 
+  </main>
+ 
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <span class="brand-mark">EMS</span>
+        <p>Employee Management System — a front-end learning project.</p>
+      </div>
+      <p class="footer-meta">built by falguni jain with HTML, CSS &amp; JavaScript.</p>
+    </div>
+  </footer>
+ 
+  <script src="script.js"></script>
+</body>
+</html>
